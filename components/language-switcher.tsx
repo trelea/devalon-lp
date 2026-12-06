@@ -51,8 +51,6 @@ export default function LanguageSwitcher() {
           size="icon"
           className="size-11"
           aria-label={t("language")}
-          data-track="navbar_language"
-          data-track-location="navbar"
         >
           <Globe className="size-7 text-[#7196E0]" strokeWidth={2} />
         </Button>
@@ -71,8 +69,6 @@ export default function LanguageSwitcher() {
                 role="option"
                 aria-selected={isActive}
                 onClick={() => handleSelect(l)}
-                data-track={`navbar_language_${l}`}
-                data-track-location="navbar_language_dialog"
                 className={cn(
                   "flex h-auto flex-col items-center gap-1 rounded-2xl px-3 py-7 sm:py-8",
                   isActive

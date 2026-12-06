@@ -7,10 +7,11 @@ import {
 } from "next/font/google";
 import "../globals.css";
 
+import { DevalonSignal } from "@devalon.dev/credits/signals";
+
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { ParamBuilder } from "@/components/param-builder";
-import { TrackingProvider } from "@/components/tracking-provider";
-import { TrackedClicks } from "@/components/tracked-clicks";
+import { DevalonJwtProvider } from "@/components/devalon-jwt-provider";
+import { GTM_ID, META_PIXEL_ID } from "@/lib/signals";
 import {
   siteDescription,
   siteName,
@@ -20,7 +21,11 @@ import {
   siteUrl,
 } from "@/lib/site";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { routing } from "@/i18n/routing";
@@ -72,7 +77,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   const languages = Object.fromEntries(
-    routing.locales.map((l) => [l, `/${l}`])
+    routing.locales.map((l) => [l, `/${l}`]),
   );
 
   return {
@@ -159,6 +164,8 @@ export default async function LocaleLayout({
 
   const messages = await getMessages({ locale });
 
+  const debugLogs = process.env.NODE_ENV === "development";
+
   return (
     <html
       lang={locale}
@@ -172,11 +179,6 @@ export default async function LocaleLayout({
             __html: `try{if(!document.cookie.match(/(?:^|; )device-locale=/)){var l=(navigator.language||'').split('-')[0];document.cookie='device-locale='+encodeURIComponent(l)+';path=/;max-age=31536000';}}catch(e){}`,
           }}
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(!document.cookie.match(/(?:^|; )_fbc=/)){var m=location.search.match(/[?&]fbclid=([^&#]+)/);if(m){var id=decodeURIComponent(m[1]);if(/^[A-Za-z0-9_-]{1,256}$/.test(id)){document.cookie='_fbc='+encodeURIComponent('fb.1.'+Date.now()+'.'+id)+';path=/;max-age=7776000;SameSite=Lax'}}}}catch(e){}`,
-          }}
-        />
         <link
           rel="alternate"
           type="text/plain"
@@ -187,9 +189,11 @@ export default async function LocaleLayout({
       <NextIntlClientProvider locale={locale} messages={messages}>
         <body className="min-h-full flex flex-col overflow-x-hidden bg-gray-100">
           <SmoothScroll>{children}</SmoothScroll>
-          <ParamBuilder />
-          <TrackingProvider />
-          <TrackedClicks />
+          <DevalonSignal
+            meta={{ pixel_id: META_PIXEL_ID, logs: debugLogs }}
+            google={{ gtm_id: GTM_ID, logs: debugLogs }}
+          />
+          <DevalonJwtProvider />
         </body>
       </NextIntlClientProvider>
     </html>

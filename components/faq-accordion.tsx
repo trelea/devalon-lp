@@ -20,7 +20,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { track } from "@/lib/tracking";
 import type { FaqData } from "@/components/sections/faq";
 
 const FAQ_ICONS: LucideIcon[] = [
@@ -35,66 +34,13 @@ const FAQ_ICONS: LucideIcon[] = [
 
 export function FaqAccordion({ faqs }: { faqs: FaqData[] }) {
   const [openValue, setOpenValue] = React.useState<string>("");
-  const openedAtRef = React.useRef<Record<string, number>>({});
-
-  const handleValueChange = (value: string) => {
-    // closing previous
-    if (openValue && openValue !== value) {
-      const idx = parseInt(openValue.replace("item-", ""), 10);
-      const faq = faqs[idx];
-      const started = openedAtRef.current[openValue];
-      track(
-        "faq_close",
-        {
-          question: faq?.question,
-          index: idx,
-          duration_ms:
-            started != null ? Math.round(performance.now() - started) : undefined,
-        },
-        undefined,
-        { server: false }
-      ).catch(() => {});
-      delete openedAtRef.current[openValue];
-    }
-
-    if (value) {
-      const idx = parseInt(value.replace("item-", ""), 10);
-      const faq = faqs[idx];
-      openedAtRef.current[value] = performance.now();
-      track(
-        "faq_open",
-        { question: faq?.question, index: idx },
-        undefined,
-        { server: false }
-      ).catch(() => {});
-    } else if (openValue) {
-      // fully collapsed
-      const idx = parseInt(openValue.replace("item-", ""), 10);
-      const faq = faqs[idx];
-      const started = openedAtRef.current[openValue];
-      track(
-        "faq_close",
-        {
-          question: faq?.question,
-          index: idx,
-          duration_ms:
-            started != null ? Math.round(performance.now() - started) : undefined,
-        },
-        undefined,
-        { server: false }
-      ).catch(() => {});
-      delete openedAtRef.current[openValue];
-    }
-
-    setOpenValue(value);
-  };
 
   return (
     <Accordion
       type="single"
       collapsible
       value={openValue}
-      onValueChange={handleValueChange}
+      onValueChange={setOpenValue}
       className="w-full border-t border-border"
     >
       {faqs.map((faq, index) => (
@@ -132,8 +78,6 @@ export function FaqAccordion({ faqs }: { faqs: FaqData[] }) {
             {faq.cta && (
               <NavLink
                 href={faq.cta.href}
-                data-track="faq_cta"
-                data-track-location="faq"
                 className="mt-6 inline-flex w-fit items-center gap-1.5 text-base font-medium underline underline-offset-4 sm:text-lg"
               >
                 <AuroraText

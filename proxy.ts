@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { with_devalon_meta_params } from "@devalon.dev/credits/next/meta-param-builder";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
+
+const metaParamConfig = {
+  domains: ["devalon.dev"],
+} as const;
 
 const locales = routing.locales as readonly string[];
 const defaultLocale = routing.defaultLocale as string;
@@ -158,7 +163,7 @@ export default function proxy(request: NextRequest) {
     (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`)
   );
   if (hasPrefix) {
-    return intlMiddleware(request);
+    return with_devalon_meta_params(intlMiddleware(request), request, metaParamConfig);
   }
 
   // Unprefixed → detect locale and redirect (307 by default via NextResponse.redirect).
@@ -172,7 +177,7 @@ export default function proxy(request: NextRequest) {
     path: "/",
     maxAge: 60 * 60 * 24 * 365,
   });
-  return response;
+  return with_devalon_meta_params(response, request, metaParamConfig);
 }
 
 export const config = {
