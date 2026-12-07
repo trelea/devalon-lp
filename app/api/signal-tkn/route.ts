@@ -5,17 +5,46 @@ import { siteUrl } from "@/lib/site";
 
 const ALLOWED_ORIGIN = process.env.DEVALON_SIGNAL_ORIGIN ?? siteUrl;
 
+const PRIVATE_IPV4 = [/^127\./, /^10\./, /^172\.(1[6-9]|2\d|3[01])\./, /^192\.168\./];
+
+function isDevOrigin(origin: string): boolean {
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    const host = url.hostname.toLowerCase();
+    if (host === "localhost" || host.endsWith(".localhost")) return true;
+    if (host === "[::1]") return true;
+    return PRIVATE_IPV4.some((pattern) => pattern.test(host));
+  } catch {
+    return false;
+  }
+}
+
 function isAllowedOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   const referer = request.headers.get("referer");
 
-  if (origin) return origin === ALLOWED_ORIGIN;
-  if (referer) {
-    try {
-      return new URL(referer).origin === ALLOWED_ORIGIN;
-    } catch {
-      return false;
+  const requestOrigin = origin
+    ? origin
+    : referer
+      ? (() => {
+          try {
+            return new URL(referer).origin;
+          } catch {
+            return undefined;
+          }
+        })()
+      : undefined;
+
+  if (requestOrigin) {
+    if (requestOrigin === ALLOWED_ORIGIN) return true;
+    // In development, allow local/private origins so the token can be minted
+    // from a dev server (e.g. http://192.168.1.7:3000) without weakening the
+    // production origin check.
+    if (process.env.NODE_ENV !== "production" && isDevOrigin(requestOrigin)) {
+      return true;
     }
+    return false;
   }
 
   // Allow same-origin server-side fetches with no origin/referer in local tooling.

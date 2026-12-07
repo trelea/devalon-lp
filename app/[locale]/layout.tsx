@@ -189,11 +189,11 @@ export default async function LocaleLayout({
       <NextIntlClientProvider locale={locale} messages={messages}>
         <body className="min-h-full flex flex-col overflow-x-hidden bg-gray-100">
           <SmoothScroll>{children}</SmoothScroll>
+          <DevalonJwtProvider />
           <DevalonSignal
             meta={{ pixel_id: META_PIXEL_ID, logs: debugLogs }}
             google={{ gtm_id: GTM_ID, logs: debugLogs }}
           />
-          <DevalonJwtProvider />
         </body>
       </NextIntlClientProvider>
     </html>
