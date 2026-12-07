@@ -7,7 +7,7 @@ import {
 } from "next/font/google";
 import "../globals.css";
 
-import { DevalonSignal } from "@devalon.dev/credits/signals";
+import { DevalonSignal, createDevalonSignalJwt } from "@devalon.dev/credits/signals";
 
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { DevalonJwtProvider } from "@/components/devalon-jwt-provider";
@@ -142,6 +142,10 @@ export async function generateMetadata({
   };
 }
 
+// Minting a per-request JWT (Date.now() + Web Crypto) makes this layout
+// dynamic; static generation would bake an already-expired token into HTML.
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -165,6 +169,24 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale });
 
   const debugLogs = process.env.NODE_ENV === "development";
+
+  // Mint a short-lived JWT server-side so the SSR inline bootstrap can forward
+  // the automatic ViewContent to the signal endpoint with Authorization.
+  // Fail closed: no secret => no JWT (client provider still handles refresh).
+  const signingSecret = process.env.DEVALON_SIGNING_SECRET;
+  const signalOrigin = process.env.DEVALON_SIGNAL_ORIGIN ?? siteUrl;
+  let signalJwt: string | undefined;
+  if (signingSecret) {
+    try {
+      signalJwt = await createDevalonSignalJwt({
+        secret: signingSecret,
+        pixel_id: META_PIXEL_ID,
+        origin: signalOrigin,
+      });
+    } catch {
+      signalJwt = undefined;
+    }
+  }
 
   return (
     <html
@@ -191,7 +213,7 @@ export default async function LocaleLayout({
           <SmoothScroll>{children}</SmoothScroll>
           <DevalonJwtProvider />
           <DevalonSignal
-            meta={{ pixel_id: META_PIXEL_ID, logs: debugLogs }}
+            meta={{ pixel_id: META_PIXEL_ID, logs: debugLogs, jwt: signalJwt }}
             google={{ gtm_id: GTM_ID, logs: debugLogs }}
           />
         </body>
