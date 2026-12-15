@@ -46,6 +46,11 @@ const ctaAvatars = [
     profileUrl: "https://www.compass.com/agents/inesa-dita/",
     name: "Inesa Dita — Real Estate Agent",
   },
+  {
+    imageUrl: "/recommendations/vent-prime.png",
+    profileUrl: "https://ventprime.md",
+    name: "VentPrime",
+  },
 ];
 
 export async function ContactCta({ locale: localeProp }: { locale?: string }) {

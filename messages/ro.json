@@ -49,7 +49,7 @@
     "items": {
       "projectsShipped": {
         "label": "Proiecte livrate în producție",
-        "sub": "9 studii de caz documentate"
+        "sub": "11 studii de caz documentate"
       },
       "yearsBuilding": {
         "label": "Ani de dezvoltare software",
@@ -156,6 +156,12 @@
       },
       "palazzo": {
         "client": "Wellness · Chișinău"
+      },
+      "ventprime": {
+        "client": "Sisteme de climat interior · Moldova"
+      },
+      "ventprime-ai-consultant": {
+        "client": "Agent AI · Chișinău, Moldova"
       }
     }
   },
@@ -197,6 +203,11 @@
         "name": "Palazzo Aesthetics",
         "role": "Clinică de fitoestetică și fitoterapie · Chișinău, Moldova",
         "quote": "Am avut o experiență excelentă lucrând cu Marius Trelea la site-ul clinicii noastre. Încă de la început a fost ușor de comunicat cu el, a înțeles ce ne dorim și ne-a pus ideile în practică mai bine decât ne așteptam. A fost de încredere pe tot parcursul proiectului, rapid în a face ajustări când era nevoie și a ținut totul în mișcare fără discuții inutile dus-întors. Site-ul a ieșit excelent, iar rezultatul ne-a încântat. Recomand cu siguranță colaborarea cu Marius."
+      },
+      "ventPrime": {
+        "name": "VentPrime",
+        "role": "Sisteme de climat interior · Moldova",
+        "quote": "Devalon a proiectat, a construit și menține site-ul nostru în totalitate, ne gestionează lead-urile în mod constant și a aliniat instrumentele de campanii și de detectare a lead-urilor pentru o măsurare corectă. Consultantul lor AI bazat pe RAG, integrat în Meta Business Suite, gestionează mesajele din postări, reclame și chat-uri private: voce, fotografii și media, transformând clienții în lead-uri reale și ocupându-se de rezervările online."
       }
     }
   },
@@ -599,11 +610,7 @@
             "label": "timp de încărcare\npagină"
           }
         ],
-        "shotLabels": [
-          "Site corporativ",
-          "Servicii și oferte",
-          "Galerie flotă"
-        ]
+        "shotLabels": ["Site corporativ", "Servicii și oferte", "Galerie flotă"]
       },
       "palazzo": {
         "body": "Palazzo Aesthetics este o clinică boutique de wellness din Chișinău, specializată în fitoestetică și fitoterapie, care îmbină peste 65 de ani de expertiză botanică cu știința modernă pentru a oferi rezultate naturale, vizibile pentru piele, corp și bunăstare. Pentru a transforma reputația locală puternică în creștere predictibilă, Palazzo a colaborat cu noi pentru a lansa o platformă digitală premium, multilingvă, care atrage clienți cu intenție mare, construiește încredere instantanee și convertește interesul în programări rezervate non-stop.",
@@ -635,11 +642,81 @@
             "label": "programări lunare\nrezervate"
           }
         ],
+        "shotLabels": ["Site clinică", "Catalog produse", "Detaliu produs"]
+      },
+      "ventprime": {
+        "body": "VentPrime este un furnizor moldovean de sisteme de climat interior, care instalează valve de ventilație naturală pasivă — zero consum de energie electrică în operare — și sisteme de recuperare de căldură. Devalon a fost angajat să proiecteze, să livreze și să opereze platforma sa digitală completă: un site trilingv construit pentru viteză, o arhitectură SEO deținută de companie și un cadru de măsurare pe server care leagă fiecare interacțiune publicitară de un lead verificat.",
+        "challenge": "VentPrime investea în achiziții plătite fără o prezență web pregătită pentru conversie. Prețurile nu erau transparente, iar absența măsurării făcea imposibilă atribuirea leadurilor către campanii sau evaluarea randamentului cheltuielilor publicitare.",
+        "solution": "Devalon a livrat o singură platformă integrată, gestionată cap-coadă: o prezență web trilingvă construită pentru viteză, cu apel la un clic disponibil pe fiecare ecran; un sistem structurat de conținut SEO cu 12 ghiduri decizionale construite pe comparații verificate de cost; optimizare pentru căutarea locală prin Google Business Profile; și atribuire pe server care combină Meta Pixel, Conversions API și GA4, cu deduplicarea evenimentelor. Rezultatul este un circuit închis de măsurare în care fiecare lead este verificat și fiecare interacțiune este atribuibilă.",
+        "highlights": [
+          "Motor de decizie care definește categoria: 4 ghiduri aprofundate × 3 limbi (12 materiale localizate), comparații verificate de cost (3.000 lei/cameră față de 11.000–15.500 lei), schemă FAQPage/BlogPosting și dovadă locală — transformând cererea din căutări în consultații calificate.",
+          "Infrastructură de venituri verificată: deduplicare CAPI pe server, evenimente Lead declanșate doar la conversie confirmată, PII criptate și atribuire completă pe secțiuni/articole în Meta și GA4 — disciplină de măsurare rezervată de obicei advertiserilor de nivel enterprise."
+        ],
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "leaduri verificate\ndoar la confirmare"
+          },
+          {
+            "value": "3",
+            "label": "tracking unificat\nPixel · CAPI · GA4"
+          },
+          {
+            "value": "12",
+            "label": "ghiduri SEO\npublicate"
+          },
+          {
+            "value": "24/7",
+            "label": "captare leaduri,\nmereu activă"
+          },
+          {
+            "value": "1",
+            "label": "partener responsabil,\ncap-coadă"
+          }
+        ],
         "shotLabels": [
-          "Site clinică",
-          "Catalog produse",
-          "Detaliu produs"
-        ]
+          "Platformă enterprise de achiziție",
+          "Centru de decizie SEO — valve vs recuperator",
+          "Pipeline de leaduri verificate · CAPI + GA4"
+        ],
+        "tagline": "Inginerim infrastructura care transformă cererea plătită în venituri măsurabile."
+      },
+      "ventprime-ai-consultant": {
+        "body": "Primul consultant al VentPrime pe Facebook — în conversații private Messenger și în răspunsuri la comentariile postărilor — construit pe o arhitectură de generare augmentată prin recuperare (RAG). Fiecare răspuns provine dintr-o bază de cunoștințe verificată a companiei, care acoperă serviciile de ventilație pasivă ale VentPrime și îndrumările HVAC, astfel încât prețurile și răspunsurile tehnice rămân consecvente în română, rusă și engleză. Agentul citește mesaje vocale și fotografii, explică opțiunile într-un ton prietenos și transformă conversațiile în leaduri punctate după calitate, livrate grupului de Telegram al companiei.",
+        "challenge": "VentPrime, o companie de familie cu peste 5 ani de instalare a valvelor de ventilație naturală în toată Moldova, primea fiecare solicitare ca mesaj social liber sau comentariu la o postare — adesea o notă vocală sau o fotografie cu mucegai ori condens — într-una dintre cele trei limbi. Directorul repeta personal, manual, explicațiile despre prețuri, găurirea pereților și siguranță, cerea din nou datele de contact și ziua preferată și transmitea echipei informații incomplete. Solicitarile din afara programului așteptau până dimineața.",
+        "solution": "Un singur consultant prietenos, mereu disponibil, gestionează acum fiecare conversație — chat-uri Messenger și comentarii la postări deopotrivă — la orice oră. Integrat cu Meta Graph API și fundamentat pe o bază de cunoștințe RAG trilingvă (27 de documente verificate care acoperă servicii, prețuri și îndrumări HVAC, inclusiv norma moldovenească NCM G.04.00:2026), explică opțiunile clar, citește notele vocale și fotografiile clienților și poate atașa fotografii relevante din biblioteca media a companiei. De la prima întrebare până la programare, validează contactele, înregistrează un program preferat, punctează calitatea leadului și trimite pachetul complet de lead grupului de Telegram al companiei. Un Durable Object per client combină rafalele de mesaje, iar o coadă programată nu pierde nimic în tăcere. Fișierele media ale clienților sunt păstrate 90 de zile, apoi șterse automat.",
+        "highlights": [
+          "RAG conversațional peste o bază de cunoștințe trilingvă verificată — 27 de documente în RO/RU/EN, preluate și reordonate pentru fiecare întrebare, cu verificări automate ale consecvenței prețurilor în toate cele trei limbi, astfel încât răspunsurile rămân aliniate la termenii publicați de VentPrime.",
+          "Notele vocale și fotografiile camerelor reale intră în același pipeline text; conversațiile cu intenție de cumpărare devin leaduri validate și punctate după calitate (nume, telefon +373, adresă, program preferat), livrate ca un singur pachet factual echipei VentPrime în Telegram."
+        ],
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "consistența prețurilor,\nverificată la build"
+          },
+          {
+            "value": "< 1 min",
+            "label": "lead la Telegram,\ncu reîncercare automată"
+          },
+          {
+            "value": "24/7",
+            "label": "prim contact\ndupă program"
+          },
+          {
+            "value": "~20,000",
+            "label": "cuvinte verificate\ndin 27 documente"
+          },
+          {
+            "value": "90%",
+            "label": "gestionat de agent,\nfără chat cu echipa"
+          }
+        ],
+        "shotLabels": [
+          "Consultant RAG enterprise — Messenger",
+          "Prelucrare voce și fotografii",
+          "Livrare leaduri calificate — Telegram"
+        ],
+        "tagline": "Un consultant RAG care răspunde din cunoștințe verificate ale companiei — în conversații Messenger și comentarii la postări, non-stop."
       }
     }
   }

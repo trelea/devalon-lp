@@ -36,6 +36,7 @@ import {
   siteUrl,
 } from "@/lib/site";
 import {
+  SITE_LAST_UPDATED,
   getCoverSrc,
   getPrevNextWork,
   getWorkBySlug,
@@ -100,7 +101,7 @@ export async function generateMetadata({
     ["x-default", `/en/work/${work.slug}`],
   ]);
   return {
-    title: `${work.name} — ${tMeta("caseStudy")}: ${industry} | ${siteName}`,
+    title: `${work.name} — ${tMeta("caseStudy")}: ${industry}`,
     description,
     alternates: { canonical: url, languages },
     openGraph: {
@@ -114,7 +115,7 @@ export async function generateMetadata({
       title: `${work.name} — ${siteName} ${tMeta("caseStudy")}`,
       description,
       publishedTime: "2026-01-01T00:00:00Z",
-      modifiedTime: "2026-11-09T00:00:00Z",
+      modifiedTime: `${SITE_LAST_UPDATED}T00:00:00Z`,
       authors: [siteUrl],
       images: [
         {
@@ -185,7 +186,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
         image: [`${siteUrl}${cover}`],
         inLanguage: locale,
         datePublished: "2026-01-01",
-        dateModified: "2026-11-09",
+        dateModified: SITE_LAST_UPDATED,
         author: { "@type": "Organization", name: siteName, url: siteUrl },
         publisher: { "@type": "Organization", name: siteName, url: siteUrl, logo: { "@type": "ImageObject", url: `${siteUrl}/icons/icon-512.png` } },
         creator: { "@id": `${siteUrl}/#founder` },
@@ -294,7 +295,8 @@ export default async function WorkDetailPage({ params }: PageProps) {
                   src={cover}
                   alt={`${work.name} — ${tWorks("projectCover")}`}
                   fill
-                  priority
+                  preload
+                  quality={90}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />

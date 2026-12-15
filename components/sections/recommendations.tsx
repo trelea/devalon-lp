@@ -7,8 +7,9 @@ import { Marquee } from "@/components/ui/marquee";
 import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
 
-// TODO: Palazzo Aesthetics' quote is a Devalon-written draft — get the
-// client's sign-off (or their edited version) before deploying.
+// TODO: Palazzo Aesthetics' and VentPrime's quotes are Devalon-written
+// drafts — get the clients' sign-off (or their edited versions) before
+// treating them as verbatim recommendations.
 // - `name` is the customer: a company name or a real human name
 // - `role` goes under it: the person's role, or the company's theme/industry
 // - kind: "person"  → round initials avatar (or photo via `avatar`)
@@ -30,6 +31,12 @@ type Recommendation = {
 };
 
 const recommendationMeta = [
+  {
+    key: "ventPrime",
+    kind: "company",
+    avatar: "/recommendations/vent-prime.png",
+    href: "https://ventprime.md",
+  },
   {
     key: "dimitryBizga",
     kind: "person",
@@ -166,14 +173,14 @@ export async function Recommendations({ locale: localeProp }: { locale?: string 
   // only cards with real quotes render (mark an entry `draft: true` to hide it).
   const live = recommendations.filter((rec) => !rec.draft);
   const columns = [
-    { items: live.slice(0, 2), duration: "80s", reverse: false },
-    { items: live.slice(2, 5), duration: "100s", reverse: true },
-    { items: live.slice(5), duration: "90s", reverse: false },
+    { items: live.slice(0, 3), duration: "80s", reverse: false },
+    { items: live.slice(3, 6), duration: "100s", reverse: true },
+    { items: live.slice(6), duration: "90s", reverse: false },
   ];
   const mobileOrdered = [
+    ...columns[0].items,
     ...columns[1].items,
     ...columns[2].items,
-    ...columns[0].items,
   ];
 
   return (

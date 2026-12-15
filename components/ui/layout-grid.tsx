@@ -163,13 +163,18 @@ export const LayoutGrid = ({
 };
 
 const ImageComponent = ({ card }: { card: LayoutGridCard }) => {
+  // Tiles are 50vw wide in the 2-col lg grid; col-span-2 cards span ~100vw.
+  // `sizes` must match the rendered slot or the browser picks (and upscales)
+  // a too-small variant.
+  const slotVw = card.className?.includes("col-span-2") ? "100vw" : "50vw";
   return (
     <MotionImage
       layoutId={`image-${card.id}`}
       src={card.thumbnail}
       alt={card.alt ?? "Project screenshot"}
       fill
-      sizes="(max-width: 1024px) 100vw, 33vw"
+      quality={85}
+      sizes={`(max-width: 1024px) 100vw, ${slotVw}`}
       loading="lazy"
       decoding="async"
       className="absolute inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
@@ -290,6 +295,7 @@ const SplitSelectedCard = ({
             src={currentSrc}
             alt={currentLabel ?? selected.alt ?? "Project screenshot"}
             fill
+            quality={90}
             sizes="(max-width: 768px) 100vw, 50vw"
             className="relative z-10 h-full w-full min-h-0 flex-1 object-contain object-center"
             loading="lazy" decoding="async"
@@ -300,6 +306,7 @@ const SplitSelectedCard = ({
             src={currentSrc}
             alt={currentLabel ?? selected.alt ?? "Project screenshot"}
             fill
+            quality={90}
             sizes="(max-width: 768px) 100vw, 50vw"
             className="relative z-10 h-full w-full min-h-0 flex-1 object-contain object-center"
             loading="lazy" decoding="async"
@@ -393,6 +400,7 @@ const DefaultSelectedCard = ({
               src={currentSrc}
               alt={selected.alt ?? "Project screenshot"}
               fill
+              quality={90}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="h-auto max-h-[68svh] max-h-[68dvh] w-auto max-w-full object-contain object-center md:h-full md:w-full md:max-h-none md:max-w-none md:object-cover"
               loading="lazy" decoding="async"
@@ -408,6 +416,7 @@ const DefaultSelectedCard = ({
                 src={currentSrc}
                 alt={currentLabel ?? selected.alt ?? "Project screenshot"}
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="h-auto max-h-[68svh] max-h-[68dvh] w-auto max-w-full object-contain object-center md:max-h-[72svh] md:max-h-[72dvh]"
                 loading="lazy" decoding="async"
@@ -417,6 +426,7 @@ const DefaultSelectedCard = ({
                 src={currentSrc}
                 alt={currentLabel ?? selected.alt ?? "Project screenshot"}
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="h-auto max-h-[68svh] max-h-[68dvh] w-auto max-w-full object-contain object-center md:max-h-[72svh] md:max-h-[72dvh]"
                 loading="lazy" decoding="async"

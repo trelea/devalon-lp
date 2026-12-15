@@ -29,6 +29,7 @@ export async function Services({ locale: localeProp }: { locale?: string }) {
               aria-hidden
               fill
               loading="lazy"
+              quality={85}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-bottom opacity-50 grayscale [mask-image:linear-gradient(to_top,black_0%,black_15%,rgba(0,0,0,0.9)_30%,rgba(0,0,0,0.6)_50%,rgba(0,0,0,0.25)_70%,rgba(0,0,0,0.08)_85%,transparent_95%)] lg:object-right lg:opacity-60 lg:[mask-image:linear-gradient(to_left,black_0%,black_15%,rgba(0,0,0,0.9)_30%,rgba(0,0,0,0.6)_50%,rgba(0,0,0,0.25)_70%,rgba(0,0,0,0.08)_85%,transparent_95%)]"
             />

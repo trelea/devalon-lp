@@ -51,7 +51,7 @@ export default function Navbar() {
             width={210}
             height={63}
             className="h-11 w-auto sm:h-12"
-            priority
+            preload
           />
         </NavLink>
 

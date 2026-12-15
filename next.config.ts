@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 828, 1080, 1280, 1920],
+    qualities: [75, 85, 90],
+    deviceSizes: [640, 828, 1080, 1280, 1920, 2048, 2560, 3840],
     // Devalon brand logos are local, trusted SVGs.
     dangerouslyAllowSVG: true,
     contentDispositionType: "inline",

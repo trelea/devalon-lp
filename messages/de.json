@@ -49,7 +49,7 @@
     "items": {
       "projectsShipped": {
         "label": "In Produktion gebrachte Projekte",
-        "sub": "9 dokumentierte Fallstudien"
+        "sub": "11 dokumentierte Fallstudien"
       },
       "yearsBuilding": {
         "label": "Jahre Erfahrung in der Softwareentwicklung",
@@ -156,6 +156,12 @@
       },
       "palazzo": {
         "client": "Wellness · Chișinău"
+      },
+      "ventprime": {
+        "client": "Indoor Climate Systems · Moldova"
+      },
+      "ventprime-ai-consultant": {
+        "client": "AI Agent · Chișinău, Moldova"
       }
     }
   },
@@ -197,6 +203,11 @@
         "name": "Palazzo Aesthetics",
         "role": "Klinik für Phytoästhetik & Phytotherapie · Chișinău, Moldau",
         "quote": "Die Zusammenarbeit mit Marius Trelea an der Website unserer Klinik war eine großartige Erfahrung. Von Anfang an war er leicht ansprechbar, hat verstanden, was wir suchen, und unsere Ideen besser umgesetzt, als wir erwartet hatten. Er war während des gesamten Projekts zuverlässig, hat Anpassungen bei Bedarf schnell vorgenommen und alles am Laufen gehalten, ohne unnötiges Hin und Her. Die Website ist hervorragend geworden, und wir sind mit dem Ergebnis sehr zufrieden. Ich kann die Zusammenarbeit mit Marius auf jeden Fall empfehlen."
+      },
+      "ventPrime": {
+        "name": "VentPrime",
+        "role": "Raumklimasysteme · Moldau",
+        "quote": "Devalon hat unsere Website entworfen, gebaut und betreut sie durchgängig, verwaltet unsere Leads konsistent und hat unsere Kampagnen- und Lead-Erkennungstools für eine korrekte Messung aufeinander abgestimmt. Ihr RAG-basierter KI-Berater, integriert in die Meta Business Suite, verarbeitet Nachrichten aus Beiträgen, Anzeigen und privaten Chats: Sprache, Fotos und Medien, verwandelt Kunden in echte Leads und übernimmt Online-Buchungen."
       }
     }
   },
@@ -418,11 +429,7 @@
             "label": "reliable automated\ndelivery"
           }
         ],
-        "shotLabels": [
-          "Mobile app",
-          "Landing page",
-          "Admin dashboard"
-        ]
+        "shotLabels": ["Mobile app", "Landing page", "Admin dashboard"]
       },
       "wynne": {
         "body": "Wynne Home Manager is a premium membership-based home management platform designed for discerning homeowners to protect, preserve, and enhance the long-term value of their properties through personalized maintenance plans, dedicated advisor guidance, and proactive property care, delivering complete peace of mind, preventing costly repairs, and transforming homeownership from reactive upkeep into strategic asset management while driving exceptional client satisfaction, loyalty, and recurring revenue growth.",
@@ -490,11 +497,7 @@
             "label": "inquiry-to-viewing\nconversion speed"
           }
         ],
-        "shotLabels": [
-          "Listings platform",
-          "Property page",
-          "Filtered search"
-        ]
+        "shotLabels": ["Listings platform", "Property page", "Filtered search"]
       },
       "dialoginvest": {
         "body": "Dialog Invest is Romania's exclusive gateway for international investors seeking secure, high-yield entry into the European Union market through verified off-market commercial real estate and turnkey profitable businesses, delivering immediate passive income, strategic capital growth and fully managed ownership without the risks of public listings, empowering clients to build stable euro-denominated portfolios with trusted local expertise, transparent transactions and long-term partnership at every step.",
@@ -599,11 +602,7 @@
             "label": "page load\ntime"
           }
         ],
-        "shotLabels": [
-          "Corporate site",
-          "Services & quotes",
-          "Fleet gallery"
-        ]
+        "shotLabels": ["Corporate site", "Services & quotes", "Fleet gallery"]
       },
       "palazzo": {
         "body": "Palazzo Aesthetics is a boutique wellness clinic in Chisinau specializing in phyto-aesthetics and phytotherapy, blending over 65 years of botanical expertise with modern science to deliver natural, visible results for skin, body and wellbeing. To transform its strong local reputation into predictable growth, Palazzo partnered with us to launch a premium, multilingual digital platform that attracts high-intent clients, builds instant trust and converts interest into booked appointments around the clock.",
@@ -635,11 +634,81 @@
             "label": "monthly booked\nappointments"
           }
         ],
+        "shotLabels": ["Clinic site", "Product catalog", "Product detail"]
+      },
+      "ventprime": {
+        "body": "VentPrime is a Moldovan provider of indoor climate systems, installing passive natural ventilation valves — zero electricity in operation — and heat-recovery systems. Devalon was engaged to design, deliver and operate its complete digital platform: a trilingual website engineered for speed, an owned SEO architecture, and a server-side measurement framework that links every advertising interaction to a verified lead.",
+        "challenge": "VentPrime was investing in paid acquisition without a conversion-ready web presence. Pricing lacked transparency, and the absence of measurement made it impossible to attribute leads to campaigns or to assess return on advertising spend.",
+        "solution": "Devalon delivered a single, integrated platform, managed end to end: a trilingual web presence engineered for speed, with click-to-call available on every screen; a structured SEO content system of 12 decision guides built on verified cost comparisons; local search optimization through Google Business Profile; and server-side attribution combining Meta Pixel, Conversions API and GA4, with event deduplication. The result is a closed measurement loop in which every lead is verified and every interaction is attributable.",
+        "highlights": [
+          "Category-defining decision engine: 4 in-depth guides × 3 languages (12 localized assets), verified cost comparisons (3,000 lei/room vs 11,000–15,500 lei), FAQPage/BlogPosting schema and local proof — turning search demand into qualified consultations.",
+          "Verified revenue infrastructure: server-side CAPI deduplication, Lead events fired only on confirmed conversion, hashed PII, and full-funnel section/article attribution across Meta and GA4 — measurement discipline normally reserved for enterprise advertisers."
+        ],
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "verified lead events\nonly"
+          },
+          {
+            "value": "3",
+            "label": "tracking unified\nPixel · CAPI · GA4"
+          },
+          {
+            "value": "12",
+            "label": "SEO guides\npublished"
+          },
+          {
+            "value": "24/7",
+            "label": "lead capture,\nalways on"
+          },
+          {
+            "value": "1",
+            "label": "accountable partner,\nend to end"
+          }
+        ],
         "shotLabels": [
-          "Clinic site",
-          "Product catalog",
-          "Product detail"
-        ]
+          "Enterprise acquisition platform",
+          "SEO decision hub — valves vs recuperator",
+          "Verified lead pipeline · CAPI + GA4"
+        ],
+        "tagline": "Engineering the infrastructure that converts paid demand into measurable revenue."
+      },
+      "ventprime-ai-consultant": {
+        "body": "VentPrime's first-line advisor on Facebook — in Messenger private chats and in replies to Page post comments — built on a retrieval-augmented generation (RAG) architecture. Every answer is drawn from a verified company knowledge base covering VentPrime's passive ventilation services and HVAC guidance, so pricing and technical answers stay consistent in Romanian, Russian and English. The agent reads voice messages and photos, explains options in a friendly tone, and turns conversations into quality-scored leads delivered to the company's Telegram group.",
+        "challenge": "VentPrime, a family company with 5+ years installing natural ventilation valves across Moldova, received every inquiry as a free-text social message or Page comment — often a voice note or photo of mould or condensation — in one of three languages. The director personally repeated pricing, drilling, and safety explanations by hand, re-asked for contact details and a preferred day, and relayed incomplete information to the team. After-hours inquiries waited until morning.",
+        "solution": "One friendly, always-on consultant now handles every conversation — Messenger chats and Page comments alike — at any hour. Integrated with the Meta Graph API and grounded in a trilingual RAG knowledge base (27 verified documents covering services, pricing, and HVAC guidance, including Moldovan norm NCM G.04.00:2026), it explains options clearly, reads voice notes and customer photos, and can attach relevant company photos from its media library. From first question to booking, it validates contacts, captures a preferred schedule, scores lead quality, and sends the complete lead packet to the company's Telegram group. A per-customer Durable Object merges message bursts, and a scheduled queue drops nothing silently. Customer media is retained for 90 days, then deleted automatically.",
+        "highlights": [
+          "Conversational RAG over a verified trilingual knowledge base — 27 documents in RO/RU/EN, retrieved and re-ranked per question, with automated price-consistency checks across all three languages so answers stay aligned with published VentPrime terms.",
+          "Voice notes and photos of real rooms enter the same text pipeline; buying-intent conversations become validated, quality-scored leads (name, +373 phone, address, preferred schedule) delivered as one factual packet to the VentPrime team on Telegram."
+        ],
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "price consistency,\nbuild-checked"
+          },
+          {
+            "value": "< 1 min",
+            "label": "lead to Telegram,\nauto-retry included"
+          },
+          {
+            "value": "24/7",
+            "label": "after-hours\nfirst-line help"
+          },
+          {
+            "value": "~20,000",
+            "label": "verified words,\n27 documents"
+          },
+          {
+            "value": "90%",
+            "label": "handled by agent,\nno staff chatting"
+          }
+        ],
+        "shotLabels": [
+          "Enterprise RAG consultant — Messenger",
+          "Voice & photo intake",
+          "Qualified lead delivery — Telegram"
+        ],
+        "tagline": "A retrieval-grounded consultant that answers from verified company knowledge — in Messenger chats and Page comments, around the clock."
       }
     }
   }

@@ -2,6 +2,7 @@
 
 import {
   ArrowUpRight,
+  Bot,
   Briefcase,
   Building,
   Building2,
@@ -12,13 +13,13 @@ import {
   Sun,
   TrendingUp,
   Truck,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 
 import { AuroraText } from "@/components/ui/aurora-text";
 import { useTranslations } from "next-intl";
 import { LayoutGrid, type LayoutGridCard } from "@/components/ui/layout-grid";
-import { cn } from "@/lib/utils";
 
 const AURORA_COLORS = ["#3B4354", "#4e6cb8", "#7196E0", "#5b7fd4"];
 
@@ -48,6 +49,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
   etatruck: Truck,
   redcore: Hammer,
   palazzo: Heart,
+  ventprime: Wind,
+  "ventprime-ai-consultant": Bot,
 };
 
 // Homepage bento cards are plain links to the server-rendered case study
@@ -85,11 +88,27 @@ function toProjectLayoutCard(
 
 export function ProjectsGrid({ projects }: { projects: ProjectWithSrc[] }) {
   const t = useTranslations("Projects");
-  // chunk into groups of 3 → alternating tall position per row group
-  const chunks: ProjectWithSrc[][] = [];
-  for (let i = 0; i < projects.length; i += 3) {
-    chunks.push(projects.slice(i, i + 3));
-  }
+  // Featured projects get tall (≈square) cards on lg via row-span-2; the
+  // works order is sequenced so dense 2-col packing fills every cell, with
+  // etatruck as the full-width closing card. Spans are lg-only — mobile
+  // stays a single-column stack in the same order.
+  const featured = new Set([
+    "ventprime-ai-consultant",
+    "2marketing",
+    "wynne",
+    "palazzo",
+  ]);
+  const cards: LayoutGridCard[] = projects.map((p) =>
+    toProjectLayoutCard(
+      p,
+      p.slug === "etatruck"
+        ? "lg:col-span-2"
+        : featured.has(p.slug)
+          ? "lg:row-span-2"
+          : undefined,
+      t,
+    ),
+  );
 
   return (
     <section
@@ -104,48 +123,14 @@ export function ProjectsGrid({ projects }: { projects: ProjectWithSrc[] }) {
           </AuroraText>
         </h2>
 
-        <div className="flex w-full flex-col gap-4 sm:gap-6">
-          {chunks.map((chunk, chunkIdx) => {
-            const isTallRight = chunkIdx % 2 === 0; // 0:tall right (inverse), 1:tall left, 2:tall right...
-            let cards: LayoutGridCard[];
-            if (chunk.length === 3) {
-              if (isTallRight) {
-                // inverse of HowWeWork: 2 small stacked left, 1 tall right — bento only on lg+, single-col stack below
-                const [a, b, c] = chunk;
-                cards = [
-                  toProjectLayoutCard(a, undefined, t),
-                  toProjectLayoutCard(c, "lg:row-span-2 lg:col-start-2 lg:row-start-1", t),
-                  toProjectLayoutCard(b, undefined, t),
-                ];
-              } else {
-                // classic: 1 tall left, 2 stacked right — bento only on lg+
-                const [a, b, c] = chunk;
-                cards = [
-                  toProjectLayoutCard(a, "lg:row-span-2", t),
-                  toProjectLayoutCard(b, undefined, t),
-                  toProjectLayoutCard(c, undefined, t),
-                ];
-              }
-            } else {
-              cards = chunk.map((p) => toProjectLayoutCard(p, undefined, t));
-            }
-
-            return (
-              <div
-                key={chunkIdx}
-                className={cn(
-                  "flex h-auto min-h-0 w-full flex-col items-center lg:h-[72svh] lg:h-[72dvh] lg:min-h-0",
-                )}
-              >
-                <LayoutGrid
-                  variant="split"
-                  enableExpand={false}
-                  mobileScrollTarget={false}
-                  cards={cards}
-                />
-              </div>
-            );
-          })}
+        <div className="w-full">
+          <LayoutGrid
+            variant="split"
+            enableExpand={false}
+            mobileScrollTarget={false}
+            cards={cards}
+            className="lg:grid-flow-dense lg:auto-rows-[35dvh]"
+          />
         </div>
       </div>
     </section>

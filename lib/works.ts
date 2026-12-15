@@ -6,6 +6,7 @@ export type Work = {
   client: string;
   name: string;
   href?: string;
+  tagline?: string;
   slug: string;
   shotLabels?: string[];
   body: string;
@@ -16,65 +17,41 @@ export type Work = {
 };
 
 // Bump when work entries or site copy change — feeds sitemap lastModified.
-export const SITE_LAST_UPDATED = "2026-10-01";
+export const SITE_LAST_UPDATED = "2026-12-15";
 
-// 3 big squares remain 2Marketing (big right top idx2), WHM (big left middle idx3), Palazzo (big right bottom idx8)
-// 6 small reordered as requested: Red Core → Dialog Imobil → Premier Invest → Dialog Invest → Bundller → Eta
-// flat order: [redcore, dialogimobil, 2marketing, wynne, premierinvest, dialoginvest, megawind, etatruck, palazzo]
-// chunk0: [redcore, dialogimobil, 2marketing] → tall=2marketing
-// chunk1: [wynne, premierinvest, dialoginvest] → tall=wynne
-// chunk2: [megawind, etatruck, palazzo] → tall=palazzo
+// Homepage grid: featured slugs span 2 rows (tall ≈ square), etatruck spans 2 cols as closing wide card
+// flat order: [ventprime, 2marketing, redcore, ventprime-ai-consultant, dialogimobil, wynne, premierinvest, palazzo, dialoginvest, megawind, etatruck]
+// featured (lg:row-span-2): 2marketing, ventprime-ai-consultant, wynne, palazzo — bands cascade diagonally, alternating columns (only contact: 1-row consultant/wynne overlap)
+// rows: [ventprime|2marketing*] [redcore|2marketing] [consultant*|dialogimobil] [consultant|wynne*] [premierinvest|wynne] [palazzo*|dialoginvest] [palazzo|megawind] [etatruck wide]
 export const works: Work[] = [
   {
-    num: "08",
-    slug: "redcore",
+    num: "10",
+    slug: "ventprime",
     shotLabels: [
-      "Lead-gen site",
-      "CMS — project media",
-      "Same-day quote CTA",
+      "Enterprise acquisition platform",
+      "SEO decision hub — valves vs recuperator",
+      "Verified lead pipeline · CAPI + GA4",
     ],
-    client: "Local business · USA",
-    name: "Red Core Concrete",
-    href: "https://redcoreconcrete.com",
-    body: "Red Core is a Massachusetts-based concrete cutting expert helping contractors, developers, and property owners get precise, clean, and reliable results across core drilling, slab cutting, wall sawing, demolition, and concrete restoration, delivering a modern, conversion-focused digital experience that turns everyday website visitors into qualified leads and booked jobs while building long-term trust through transparent pricing, proven project results, and always-available service.",
+    client: "Indoor Climate Systems · Moldova",
+    name: "VentPrime",
+    href: "https://ventprime.md",
+    tagline:
+      "Engineering the infrastructure that converts paid demand into measurable revenue.",
+    body: "VentPrime is a Moldovan provider of indoor climate systems, installing passive natural ventilation valves — zero electricity in operation — and heat-recovery systems. Devalon was engaged to design, deliver and operate its complete digital platform: a trilingual website engineered for speed, an owned SEO architecture, and a server-side measurement framework that links every advertising interaction to a verified lead.",
     challenge:
-      "Before the transformation, the business was losing valuable opportunities due to a fragmented customer journey, slow and cumbersome quote requests, limited visibility of services and special offers, inconsistent presentation of past work, and a poor mobile experience that frustrated busy decision-makers, leading to missed inquiries, low conversion rates, manual follow-up overhead, and difficulty standing out in a competitive local market despite strong field expertise and reputation.",
+      "VentPrime was investing in paid acquisition without a conversion-ready web presence. Pricing lacked transparency, and the absence of measurement made it impossible to attribute leads to campaigns or to assess return on advertising spend.",
     solution:
-      "The new solution created a seamless, customer-first experience that makes it effortless to discover services, explore real project examples, view compelling offers, and request a same-day quote in seconds with photo uploads and flexible callback scheduling, ensuring every inquiry is captured instantly across desktop and mobile, guiding prospects smoothly from interest to action, strengthening credibility, and freeing the team to focus on delivering exceptional work rather than chasing leads.",
+      "Devalon delivered a single, integrated platform, managed end to end: a trilingual web presence engineered for speed, with click-to-call available on every screen; a structured SEO content system of 12 decision guides built on verified cost comparisons; local search optimization through Google Business Profile; and server-side attribution combining Meta Pixel, Conversions API and GA4, with event deduplication. The result is a closed measurement loop in which every lead is verified and every interaction is attributable.",
     highlights: [
-      "Converts organic traffic into quote inquiries by giving each core service dedicated landing pages and visual proof galleries.",
-      "Integrated a custom media CMS enabling the owner to upload project photos and job logs directly from the field.",
+      "Category-defining decision engine: 4 in-depth guides × 3 languages (12 localized assets), verified cost comparisons (3,000 lei/room vs 11,000–15,500 lei), FAQPage/BlogPosting schema and local proof — turning search demand into qualified consultations.",
+      "Verified revenue infrastructure: server-side CAPI deduplication, Lead events fired only on confirmed conversion, hashed PII, and full-funnel section/article attribution across Meta and GA4 — measurement discipline normally reserved for enterprise advertisers.",
     ],
     metrics: [
-      { value: "x3", label: "increase in\nqualified leads" },
-      { value: "+68%", label: "faster quote\nturnaround" },
-      { value: "+45%", label: "higher conversion\nrate" },
-      { value: "+70%", label: "growth in mobile\nengagement" },
-      { value: "-95%", label: "reduction in missed\ninquiries" },
-    ],
-  },
-  {
-    num: "04",
-    slug: "dialogimobil",
-    shotLabels: ["Listings platform", "Admin listings table", "Listing edit form"],
-    client: "Real estate · Chișinău",
-    name: "Dialog Imobil",
-    href: "https://dialogimobil.md",
-    body: "Dialog Imobil is a high-converting real estate platform that turns every property into a lead-generating opportunity, seamlessly connecting a full portfolio of apartments, houses, commercial spaces, land and garages with serious buyers and tenants through a beautifully curated, multilingual showcase and an integrated client engagement engine, delivering sustained growth, stronger brand authority and measurable commercial success for a forward-thinking agency operating in a highly competitive property market.",
-    challenge:
-      "The agency was held back by fragmented and manual property operations, slow and inconsistent listing updates across multiple property types, limited visibility for high-value offers, frustrating search experiences for buyers unable to filter by real needs, lack of control over who could manage and publish sensitive listings, and no unified way to nurture inquiries, build trust through team and service storytelling, or convert casual browsing into qualified leads at scale.",
-    solution:
-      "Dialog Imobil delivered a unified business solution that centralizes all portfolio management in one intuitive hub while empowering buyers with a fast, elegant, and highly personalized discovery experience featuring smart filters, interactive location exploration, hot offers, mortgage guidance and rich storytelling around services, team expertise and trust, supported by secure agent workflows, private and public listing controls, effortless multilingual content management and optimized media delivery that makes publishing effortless, keeps every listing accurate and on-brand, and guides every visitor naturally from interest to inquiry to closed deal.",
-    highlights: [
-      "Built a custom back-office dashboard allowing agents to update properties, hot offers, and articles in real time without technical help.",
-      "Streamlined buyer navigation with interactive maps, filterable property categories, and direct contact forms.",
-    ],
-    metrics: [
-      { value: "+70%", label: "faster property\npublishing" },
-      { value: "x3", label: "increase in\nqualified leads" },
-      { value: "-60%", label: "reduction in admin\nworkload" },
-      { value: "+45%", label: "higher buyer\nengagement" },
-      { value: "+85%", label: "faster browsing\nexperience" },
+      { value: "100%", label: "verified lead events\nonly" },
+      { value: "3", label: "tracking unified\nPixel · CAPI · GA4" },
+      { value: "12", label: "SEO guides\npublished" },
+      { value: "24/7", label: "lead capture,\nalways on" },
+      { value: "1", label: "accountable partner,\nend to end" },
     ],
   },
   {
@@ -99,6 +76,87 @@ export const works: Work[] = [
       { value: "+90%", label: "time saved on\nmarketing" },
       { value: "+95%", label: "publishing and\ncampaign success" },
       { value: "+99.9%", label: "reliable automated\ndelivery" },
+    ],
+  },
+  {
+    num: "08",
+    slug: "redcore",
+    shotLabels: ["Lead-gen site", "CMS — project media", "Same-day quote CTA"],
+    client: "Local business · USA",
+    name: "Red Core Concrete",
+    href: "https://redcoreconcrete.com",
+    body: "Red Core is a Massachusetts-based concrete cutting expert helping contractors, developers, and property owners get precise, clean, and reliable results across core drilling, slab cutting, wall sawing, demolition, and concrete restoration, delivering a modern, conversion-focused digital experience that turns everyday website visitors into qualified leads and booked jobs while building long-term trust through transparent pricing, proven project results, and always-available service.",
+    challenge:
+      "Before the transformation, the business was losing valuable opportunities due to a fragmented customer journey, slow and cumbersome quote requests, limited visibility of services and special offers, inconsistent presentation of past work, and a poor mobile experience that frustrated busy decision-makers, leading to missed inquiries, low conversion rates, manual follow-up overhead, and difficulty standing out in a competitive local market despite strong field expertise and reputation.",
+    solution:
+      "The new solution created a seamless, customer-first experience that makes it effortless to discover services, explore real project examples, view compelling offers, and request a same-day quote in seconds with photo uploads and flexible callback scheduling, ensuring every inquiry is captured instantly across desktop and mobile, guiding prospects smoothly from interest to action, strengthening credibility, and freeing the team to focus on delivering exceptional work rather than chasing leads.",
+    highlights: [
+      "Converts organic traffic into quote inquiries by giving each core service dedicated landing pages and visual proof galleries.",
+      "Integrated a custom media CMS enabling the owner to upload project photos and job logs directly from the field.",
+    ],
+    metrics: [
+      { value: "x3", label: "increase in\nqualified leads" },
+      { value: "+68%", label: "faster quote\nturnaround" },
+      { value: "+45%", label: "higher conversion\nrate" },
+      { value: "+70%", label: "growth in mobile\nengagement" },
+      { value: "-95%", label: "reduction in missed\ninquiries" },
+    ],
+  },
+  {
+    num: "11",
+    slug: "ventprime-ai-consultant",
+    shotLabels: [
+      "Enterprise RAG consultant — Messenger",
+      "Voice & photo intake",
+      "Qualified lead delivery — Telegram",
+    ],
+    client: "AI Agent · Chișinău, Moldova",
+    name: "HVAC RAG Consultant",
+    tagline:
+      "A retrieval-grounded consultant that answers from verified company knowledge — in Messenger chats and Page comments, around the clock.",
+    body: "VentPrime's first-line advisor on Facebook — in Messenger private chats and in replies to Page post comments — built on a retrieval-augmented generation (RAG) architecture. Every answer is drawn from a verified company knowledge base covering VentPrime's passive ventilation services and HVAC guidance, so pricing and technical answers stay consistent in Romanian, Russian and English. The agent reads voice messages and photos, explains options in a friendly tone, and turns conversations into quality-scored leads delivered to the company's Telegram group.",
+    challenge:
+      "VentPrime, a family company with 5+ years installing natural ventilation valves across Moldova, received every inquiry as a free-text social message or Page comment — often a voice note or photo of mould or condensation — in one of three languages. The director personally repeated pricing, drilling, and safety explanations by hand, re-asked for contact details and a preferred day, and relayed incomplete information to the team. After-hours inquiries waited until morning.",
+    solution:
+      "One friendly, always-on consultant now handles every conversation — Messenger chats and Page comments alike — at any hour. Integrated with the Meta Graph API and grounded in a trilingual RAG knowledge base (27 verified documents covering services, pricing, and HVAC guidance, including Moldovan norm NCM G.04.00:2026), it explains options clearly, reads voice notes and customer photos, and can attach relevant company photos from its media library. From first question to booking, it validates contacts, captures a preferred schedule, scores lead quality, and sends the complete lead packet to the company's Telegram group. A per-customer Durable Object merges message bursts, and a scheduled queue drops nothing silently. Customer media is retained for 90 days, then deleted automatically.",
+    highlights: [
+      "Conversational RAG over a verified trilingual knowledge base — 27 documents in RO/RU/EN, retrieved and re-ranked per question, with automated price-consistency checks across all three languages so answers stay aligned with published VentPrime terms.",
+      "Voice notes and photos of real rooms enter the same text pipeline; buying-intent conversations become validated, quality-scored leads (name, +373 phone, address, preferred schedule) delivered as one factual packet to the VentPrime team on Telegram.",
+    ],
+    metrics: [
+      { value: "100%", label: "price consistency,\nbuild-checked" },
+      { value: "< 1 min", label: "lead to Telegram,\nauto-retry included" },
+      { value: "24/7", label: "after-hours\nfirst-line help" },
+      { value: "~20,000", label: "verified words,\n27 documents" },
+      { value: "90%", label: "handled by agent,\nno staff chatting" },
+    ],
+  },
+  {
+    num: "04",
+    slug: "dialogimobil",
+    shotLabels: [
+      "Listings platform",
+      "Admin listings table",
+      "Listing edit form",
+    ],
+    client: "Real estate · Chișinău",
+    name: "Dialog Imobil",
+    href: "https://dialogimobil.md",
+    body: "Dialog Imobil is a high-converting real estate platform that turns every property into a lead-generating opportunity, seamlessly connecting a full portfolio of apartments, houses, commercial spaces, land and garages with serious buyers and tenants through a beautifully curated, multilingual showcase and an integrated client engagement engine, delivering sustained growth, stronger brand authority and measurable commercial success for a forward-thinking agency operating in a highly competitive property market.",
+    challenge:
+      "The agency was held back by fragmented and manual property operations, slow and inconsistent listing updates across multiple property types, limited visibility for high-value offers, frustrating search experiences for buyers unable to filter by real needs, lack of control over who could manage and publish sensitive listings, and no unified way to nurture inquiries, build trust through team and service storytelling, or convert casual browsing into qualified leads at scale.",
+    solution:
+      "Dialog Imobil delivered a unified business solution that centralizes all portfolio management in one intuitive hub while empowering buyers with a fast, elegant, and highly personalized discovery experience featuring smart filters, interactive location exploration, hot offers, mortgage guidance and rich storytelling around services, team expertise and trust, supported by secure agent workflows, private and public listing controls, effortless multilingual content management and optimized media delivery that makes publishing effortless, keeps every listing accurate and on-brand, and guides every visitor naturally from interest to inquiry to closed deal.",
+    highlights: [
+      "Built a custom back-office dashboard allowing agents to update properties, hot offers, and articles in real time without technical help.",
+      "Streamlined buyer navigation with interactive maps, filterable property categories, and direct contact forms.",
+    ],
+    metrics: [
+      { value: "+70%", label: "faster property\npublishing" },
+      { value: "x3", label: "increase in\nqualified leads" },
+      { value: "-60%", label: "reduction in admin\nworkload" },
+      { value: "+45%", label: "higher buyer\nengagement" },
+      { value: "+85%", label: "faster browsing\nexperience" },
     ],
   },
   {
@@ -147,6 +205,30 @@ export const works: Work[] = [
       { value: "-55%", label: "avg property\nsearch time" },
       { value: "-70%", label: "manual listing\nmanagement effort" },
       { value: "x3", label: "inquiry-to-viewing\nconversion speed" },
+    ],
+  },
+  {
+    num: "09",
+    slug: "palazzo",
+    shotLabels: ["Clinic site", "Product catalog", "Product detail"],
+    client: "Wellness · Chișinău",
+    name: "Palazzo Aesthetics",
+    href: "https://palazzoaesthetics.md/",
+    body: "Palazzo Aesthetics is a boutique wellness clinic in Chisinau specializing in phyto-aesthetics and phytotherapy, blending over 65 years of botanical expertise with modern science to deliver natural, visible results for skin, body and wellbeing. To transform its strong local reputation into predictable growth, Palazzo partnered with us to launch a premium, multilingual digital platform that attracts high-intent clients, builds instant trust and converts interest into booked appointments around the clock.",
+    challenge:
+      "Before the new platform, Palazzo relied on fragmented manual processes to manage demand, with appointment requests scattered across Instagram messages, phone calls and in-person enquiries that were slow to handle, easy to miss and impossible to track outside working hours. The clinic lacked a central, professional online presence to clearly explain its two core services, reassure discerning clients and serve Romanian, Russian and English speakers equally, causing high-intent visitors to drop off and choose competitors with simpler booking. Content and promotion updates required external help and took too long, the business was nearly invisible in organic search, and valuable clinical time was lost to repetitive administration instead of care, follow-up and growth.",
+    solution:
+      "We delivered an elegant, conversion-focused website that makes discovering, trusting and booking Palazzo effortless on any device and in any language, with clear journeys for phyto-aesthetics and phytotherapy, compelling proof points and one-click appointment scheduling that captures and qualifies every lead instantly even after hours. An intuitive content hub now lets the team publish news, update services and share promotions in minutes without technical support, while integrated contact flows ensure no enquiry is lost and every prospect receives a prompt, professional response. Designed for discovery and trust from the first impression, the platform guides visitors naturally from inspiration to action, dramatically reduces administrative friction, shortens the decision cycle and creates a seamless client experience that consistently turns interest into confirmed appointments, revenue and long-term advocacy.",
+    highlights: [
+      "Elegant conversion-focused journeys for phyto-aesthetics and phytotherapy with one-click scheduling that captures every lead after hours.",
+      "Intuitive content hub for news, services and promotions with integrated contact flows and prompt professional response.",
+    ],
+    metrics: [
+      { value: "+240%", label: "growth in qualified\ninbound leads" },
+      { value: "+68%", label: "online booking\nconversion rate" },
+      { value: "-75%", label: "manual appointment\nhandling time" },
+      { value: "+190%", label: "increase in organic\nsearch visibility" },
+      { value: "x3", label: "monthly booked\nappointments" },
     ],
   },
   {
@@ -224,30 +306,6 @@ export const works: Work[] = [
       { value: "x3", label: "quote request\nvolume" },
       { value: "+85%", label: "mobile user\nengagement" },
       { value: "-70%", label: "page load\ntime" },
-    ],
-  },
-  {
-    num: "09",
-    slug: "palazzo",
-    shotLabels: ["Clinic site", "Product catalog", "Product detail"],
-    client: "Wellness · Chișinău",
-    name: "Palazzo Aesthetics",
-    href: "https://palazzoaesthetics.md/",
-    body: "Palazzo Aesthetics is a boutique wellness clinic in Chisinau specializing in phyto-aesthetics and phytotherapy, blending over 65 years of botanical expertise with modern science to deliver natural, visible results for skin, body and wellbeing. To transform its strong local reputation into predictable growth, Palazzo partnered with us to launch a premium, multilingual digital platform that attracts high-intent clients, builds instant trust and converts interest into booked appointments around the clock.",
-    challenge:
-      "Before the new platform, Palazzo relied on fragmented manual processes to manage demand, with appointment requests scattered across Instagram messages, phone calls and in-person enquiries that were slow to handle, easy to miss and impossible to track outside working hours. The clinic lacked a central, professional online presence to clearly explain its two core services, reassure discerning clients and serve Romanian, Russian and English speakers equally, causing high-intent visitors to drop off and choose competitors with simpler booking. Content and promotion updates required external help and took too long, the business was nearly invisible in organic search, and valuable clinical time was lost to repetitive administration instead of care, follow-up and growth.",
-    solution:
-      "We delivered an elegant, conversion-focused website that makes discovering, trusting and booking Palazzo effortless on any device and in any language, with clear journeys for phyto-aesthetics and phytotherapy, compelling proof points and one-click appointment scheduling that captures and qualifies every lead instantly even after hours. An intuitive content hub now lets the team publish news, update services and share promotions in minutes without technical support, while integrated contact flows ensure no enquiry is lost and every prospect receives a prompt, professional response. Designed for discovery and trust from the first impression, the platform guides visitors naturally from inspiration to action, dramatically reduces administrative friction, shortens the decision cycle and creates a seamless client experience that consistently turns interest into confirmed appointments, revenue and long-term advocacy.",
-    highlights: [
-      "Elegant conversion-focused journeys for phyto-aesthetics and phytotherapy with one-click scheduling that captures every lead after hours.",
-      "Intuitive content hub for news, services and promotions with integrated contact flows and prompt professional response.",
-    ],
-    metrics: [
-      { value: "+240%", label: "growth in qualified\ninbound leads" },
-      { value: "+68%", label: "online booking\nconversion rate" },
-      { value: "-75%", label: "manual appointment\nhandling time" },
-      { value: "+190%", label: "increase in organic\nsearch visibility" },
-      { value: "x3", label: "monthly booked\nappointments" },
     ],
   },
 ];

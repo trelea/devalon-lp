@@ -14,7 +14,7 @@ export type Stat = {
 // Provenance:
 // - "Projects shipped" and "Years building" are founder-provided totals
 //   (they include client work not published as case studies).
-// - lib/works.ts currently holds 9 published case studies — the documented
+// - lib/works.ts currently holds 11 published case studies — the documented
 //   subset of the shipped total. Bump both together when new work ships.
 // - Countries and niches are derived from works[].client in lib/works.ts:
 //   USA, Denmark, Moldova, Romania (+ EU-wide logistics/green-tech).
@@ -24,7 +24,7 @@ export const stats: Stat[] = [
     value: 20,
     suffix: "+",
     label: "Projects shipped to production",
-    sub: "9 documented case studies",
+    sub: "11 documented case studies",
     icon: Rocket,
   },
   {
