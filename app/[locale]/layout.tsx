@@ -9,6 +9,7 @@ import "../globals.css";
 
 import { DevalonSignal, createDevalonSignalJwt } from "@devalon.dev/credits/signals";
 
+import { BookCallModal } from "@/components/book-call-modal";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { DevalonJwtProvider } from "@/components/devalon-jwt-provider";
 import { GTM_ID, META_PIXEL_ID } from "@/lib/signals";
@@ -211,6 +212,7 @@ export default async function LocaleLayout({
       <NextIntlClientProvider locale={locale} messages={messages}>
         <body className="min-h-full flex flex-col overflow-x-hidden bg-gray-100">
           <SmoothScroll>{children}</SmoothScroll>
+          <BookCallModal />
           <DevalonJwtProvider />
           <DevalonSignal
             meta={{ pixel_id: META_PIXEL_ID, logs: debugLogs, jwt: signalJwt }}

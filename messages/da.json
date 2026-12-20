@@ -14,6 +14,7 @@
       "projects": "Projekter"
     },
     "getInTouch": "Kontakt os",
+    "bookCall": "Book et opkald",
     "openMenu": "Åbn menu",
     "menu": "Menu",
     "home": "Devalon — hjem",
@@ -31,6 +32,7 @@
       "projects": "Projekter"
     },
     "getInTouch": "Kontakt os",
+    "bookCall": "Book et opkald",
     "rights": "© {year} Devalon. Alle rettigheder forbeholdes.",
     "builtBy": "Bygget af",
     "comingSoon": "kommer snart"
@@ -39,7 +41,7 @@
     "titlePrefix": "Vi forvandler idéer til",
     "titleHighlight": "Skalerbar software.",
     "subtitle": "Vi udvikler, skalerer og vedligeholder AI-softwareløsninger til startups og virksomheder.",
-    "startProject": "Start et projekt",
+    "bookCall": "Book a call",
     "seeWork": "Se vores arbejde"
   },
   "Stats": {
@@ -219,11 +221,16 @@
     "ideaTitleHighlight": "projekt",
     "ideaBody": "Her lever dine endnu uafslørede idéer — gode eller skøre. Fortæl os, hvad du vil bygge, så er vi ærlige om det.",
     "trustedBy": "Betroet af kunder verden over",
-    "ratedAria": "Bedømt 5 ud af 5 af vores kunder"
+    "ratedAria": "Bedømt 5 ud af 5 af vores kunder",
+    "bookCall": "Book et opkald"
   },
-  "ContactModal": {
-    "title": "Fortæl os din idé",
-    "description": "God, dårlig eller vanvittig — vi fortæller ærligt, hvad der skal til for at gøre den virkelig."
+  "Booking": {
+    "title": "Book et gratis introduktionsopkald",
+    "description": "30 minutter på Google Meet. Fortæl os, hvad du vil bygge — vi fortæller ærligt, hvad det kræver, det sandsynlige omfang og de næste skridt. Intet pres, ingen spam.",
+    "openDirect": "Åbn bookingsiden direkte",
+    "preferWrite": "Foretrækker du at skrive først? Fortæl os din idé",
+    "loading": "Indlæser bookingskalenderen…",
+    "close": "Luk"
   },
   "ContactForm": {
     "fullName": "Fulde navn",
@@ -251,7 +258,8 @@
           "Design og udvikling: fra de første skitser til et fungerende produkt",
           "Efter lancering: hosting, monitorering og forbedringer"
         ],
-        "cta": "Book et gratis introduktionsopkald"
+        "cta": "Book et gratis introduktionsopkald",
+        "ctaHref": "#book"
       },
       {
         "question": "Hvorfor vælge Devalon frem for at ansætte internt eller bruge freelancere?",
@@ -429,7 +437,11 @@
             "label": "reliable automated\ndelivery"
           }
         ],
-        "shotLabels": ["Mobile app", "Landing page", "Admin dashboard"]
+        "shotLabels": [
+          "Mobile app",
+          "Landing page",
+          "Admin dashboard"
+        ]
       },
       "wynne": {
         "body": "Wynne Home Manager is a premium membership-based home management platform designed for discerning homeowners to protect, preserve, and enhance the long-term value of their properties through personalized maintenance plans, dedicated advisor guidance, and proactive property care, delivering complete peace of mind, preventing costly repairs, and transforming homeownership from reactive upkeep into strategic asset management while driving exceptional client satisfaction, loyalty, and recurring revenue growth.",
@@ -497,7 +509,11 @@
             "label": "inquiry-to-viewing\nconversion speed"
           }
         ],
-        "shotLabels": ["Listings platform", "Property page", "Filtered search"]
+        "shotLabels": [
+          "Listings platform",
+          "Property page",
+          "Filtered search"
+        ]
       },
       "dialoginvest": {
         "body": "Dialog Invest is Romania's exclusive gateway for international investors seeking secure, high-yield entry into the European Union market through verified off-market commercial real estate and turnkey profitable businesses, delivering immediate passive income, strategic capital growth and fully managed ownership without the risks of public listings, empowering clients to build stable euro-denominated portfolios with trusted local expertise, transparent transactions and long-term partnership at every step.",
@@ -602,7 +618,11 @@
             "label": "page load\ntime"
           }
         ],
-        "shotLabels": ["Corporate site", "Services & quotes", "Fleet gallery"]
+        "shotLabels": [
+          "Corporate site",
+          "Services & quotes",
+          "Fleet gallery"
+        ]
       },
       "palazzo": {
         "body": "Palazzo Aesthetics is a boutique wellness clinic in Chisinau specializing in phyto-aesthetics and phytotherapy, blending over 65 years of botanical expertise with modern science to deliver natural, visible results for skin, body and wellbeing. To transform its strong local reputation into predictable growth, Palazzo partnered with us to launch a premium, multilingual digital platform that attracts high-intent clients, builds instant trust and converts interest into booked appointments around the clock.",
@@ -634,7 +654,11 @@
             "label": "monthly booked\nappointments"
           }
         ],
-        "shotLabels": ["Clinic site", "Product catalog", "Product detail"]
+        "shotLabels": [
+          "Clinic site",
+          "Product catalog",
+          "Product detail"
+        ]
       },
       "ventprime": {
         "body": "VentPrime is a Moldovan provider of indoor climate systems, installing passive natural ventilation valves — zero electricity in operation — and heat-recovery systems. Devalon was engaged to design, deliver and operate its complete digital platform: a trilingual website engineered for speed, an owned SEO architecture, and a server-side measurement framework that links every advertising interaction to a verified lead.",
@@ -666,7 +690,11 @@
             "label": "accountable partner,\nend to end"
           }
         ],
-        "shotLabels": ["Homepage", "About us", "Technology"],
+        "shotLabels": [
+          "Homepage",
+          "About us",
+          "Technology"
+        ],
         "tagline": "Engineering the infrastructure that converts paid demand into measurable revenue."
       },
       "ventprime-ai-consultant": {

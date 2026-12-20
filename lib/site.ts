@@ -29,6 +29,13 @@ export const sitePhoneDisplay = "+373 675 00 054"
 
 export const sitePhoneHref = "tel:+37367500054"
 
+// Cal.com booking (always Cal.com for scheduling — see AGENTS.md).
+// `calLink` feeds the on-site embeds (modal + /book page); `bookingUrl` is
+// the direct/external form for bios, signatures and the no-JS fallback.
+export const calLink = "devalon/30min"
+
+export const bookingUrl = "https://cal.com/devalon/30min"
+
 // Studio location, used in JSON-LD (Organization.address) and llms.txt.
 // City + country only: a solo studio with no public premises should not
 // publish a street address. addressCountry is ISO 3166-1 alpha-2, the

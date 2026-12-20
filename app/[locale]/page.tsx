@@ -71,10 +71,18 @@ export default async function Home({
             contactType: "sales",
             email: siteEmail,
             telephone: "+37367500054",
-            url: siteUrl,
+            url: `${siteUrl}/${locale}/book`,
             availableLanguage: ["English", "Romanian", "Russian", "Spanish", "Danish", "German", "French"],
           },
         ],
+        potentialAction: {
+          "@type": "ReserveAction",
+          target: {
+            "@type": "EntryPoint",
+            url: `${siteUrl}/${locale}/book`,
+            inLanguage: locale,
+          },
+        },
         knowsAbout: [
           "AI agents",
           "Software development",

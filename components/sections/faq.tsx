@@ -17,12 +17,15 @@ export async function getFaqs(locale?: string): Promise<FaqData[]> {
     answer: string;
     points?: string[];
     cta?: string;
+    ctaHref?: string;
   }[];
   return items.map((item) => ({
     question: item.question,
     answer: item.answer,
     points: item.points,
-    cta: item.cta ? { label: item.cta, href: "#contact" } : undefined,
+    cta: item.cta
+      ? { label: item.cta, href: item.ctaHref ?? "#contact" }
+      : undefined,
   }));
 }
 

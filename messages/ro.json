@@ -14,6 +14,7 @@
       "projects": "Proiecte"
     },
     "getInTouch": "Contactează-ne",
+    "bookCall": "Programează un apel",
     "openMenu": "Deschide meniul",
     "menu": "Meniu",
     "home": "Devalon — acasă",
@@ -31,6 +32,7 @@
       "projects": "Proiecte"
     },
     "getInTouch": "Contactează-ne",
+    "bookCall": "Programează un apel",
     "rights": "© {year} Devalon. Toate drepturile rezervate.",
     "builtBy": "Construit de",
     "comingSoon": "în curând"
@@ -39,7 +41,7 @@
     "titlePrefix": "Transformăm ideile în",
     "titleHighlight": "Software scalabil.",
     "subtitle": "Construim, scalăm și întreținem soluții software bazate pe AI pentru startup-uri și companii.",
-    "startProject": "Începe un proiect",
+    "bookCall": "Book a call",
     "seeWork": "Vezi lucrările noastre"
   },
   "Stats": {
@@ -219,11 +221,16 @@
     "ideaTitleHighlight": "tău",
     "ideaBody": "Aici trăiesc ideile tale încă nedezvăluite, fie bune, fie nebunești. Spune-ne ce vrei să construiești, iar noi vom fi sinceri.",
     "trustedBy": "De încredere pentru clienți din toată lumea",
-    "ratedAria": "Evaluat cu 5 din 5 de clienții noștri"
+    "ratedAria": "Evaluat cu 5 din 5 de clienții noștri",
+    "bookCall": "Programează un apel"
   },
-  "ContactModal": {
-    "title": "Spune-ne ideea ta",
-    "description": "Bună, rea sau delirantă — îți spunem sincer ce trebuie pentru a o face realitate."
+  "Booking": {
+    "title": "Programați un apel introductiv gratuit",
+    "description": "30 de minute pe Google Meet. Spune-ne ce vrei să construiești — îți spunem sincer ce presupune, domeniul probabil și pașii următori. Fără presiune, fără spam.",
+    "openDirect": "Deschide pagina de programare direct",
+    "preferWrite": "Preferi să scrii mai întâi? Trimite-ne ideea",
+    "loading": "Se încarcă calendarul de programări…",
+    "close": "Închide"
   },
   "ContactForm": {
     "fullName": "Nume complet",
@@ -251,7 +258,8 @@
           "Design și dezvoltare: de la primele schițe până la un produs funcțional",
           "După lansare: hosting, monitorizare și îmbunătățiri"
         ],
-        "cta": "Programați un apel introductiv gratuit"
+        "cta": "Programați un apel introductiv gratuit",
+        "ctaHref": "#book"
       },
       {
         "question": "De ce să alegeți Devalon în loc de angajări interne sau freelanceri?",
@@ -610,7 +618,11 @@
             "label": "timp de încărcare\npagină"
           }
         ],
-        "shotLabels": ["Site corporativ", "Servicii și oferte", "Galerie flotă"]
+        "shotLabels": [
+          "Site corporativ",
+          "Servicii și oferte",
+          "Galerie flotă"
+        ]
       },
       "palazzo": {
         "body": "Palazzo Aesthetics este o clinică boutique de wellness din Chișinău, specializată în fitoestetică și fitoterapie, care îmbină peste 65 de ani de expertiză botanică cu știința modernă pentru a oferi rezultate naturale, vizibile pentru piele, corp și bunăstare. Pentru a transforma reputația locală puternică în creștere predictibilă, Palazzo a colaborat cu noi pentru a lansa o platformă digitală premium, multilingvă, care atrage clienți cu intenție mare, construiește încredere instantanee și convertește interesul în programări rezervate non-stop.",
@@ -642,7 +654,11 @@
             "label": "programări lunare\nrezervate"
           }
         ],
-        "shotLabels": ["Site clinică", "Catalog produse", "Detaliu produs"]
+        "shotLabels": [
+          "Site clinică",
+          "Catalog produse",
+          "Detaliu produs"
+        ]
       },
       "ventprime": {
         "body": "VentPrime este un furnizor moldovean de sisteme de climat interior, care instalează valve de ventilație naturală pasivă — zero consum de energie electrică în operare — și sisteme de recuperare de căldură. Devalon a fost angajat să proiecteze, să livreze și să opereze platforma sa digitală completă: un site trilingv construit pentru viteză, o arhitectură SEO deținută de companie și un cadru de măsurare pe server care leagă fiecare interacțiune publicitară de un lead verificat.",
@@ -674,7 +690,11 @@
             "label": "partener responsabil,\ncap-coadă"
           }
         ],
-        "shotLabels": ["Pagina principală", "Despre noi", "Tehnologie"],
+        "shotLabels": [
+          "Pagina principală",
+          "Despre noi",
+          "Tehnologie"
+        ],
         "tagline": "Inginerim infrastructura care transformă cererea plătită în venituri măsurabile."
       },
       "ventprime-ai-consultant": {

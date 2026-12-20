@@ -3,6 +3,7 @@ import Link from "next/link"
 import { getLocale, getTranslations } from "next-intl/server"
 import {
   Blocks,
+  CalendarDays,
   CircleHelp,
   FolderGit2,
   Laptop,
@@ -148,6 +149,13 @@ export default async function Footer({
             <h4 className="text-base font-semibold text-foreground">
               {t("getInTouch")}
             </h4>
+            <a
+              href="#book"
+              className="mt-3 flex items-center gap-2.5 text-base text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <CalendarDays className="size-4" strokeWidth={1.75} aria-hidden />
+              {t("bookCall")}
+            </a>
             <Link
               href={`mailto:${siteEmail}`}
               className="mt-3 flex items-center gap-2.5 text-base text-muted-foreground transition-colors hover:text-foreground"

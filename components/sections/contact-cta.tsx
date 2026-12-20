@@ -1,4 +1,4 @@
-import { Mail, Phone, Star } from "lucide-react";
+import { CalendarDays, Mail, Phone, Star } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
 import { AvatarCircles } from "@/components/ui/avatar-circles";
@@ -145,6 +145,19 @@ export async function ContactCta({ locale: localeProp }: { locale?: string }) {
             {t("trustedBy")}
           </p>
           <div className="mt-6 space-y-4 md:mt-7">
+            <a
+              href="#book"
+              className="flex w-fit items-center gap-3 text-lg font-normal transition-colors hover:text-foreground sm:text-xl"
+            >
+              <CalendarDays
+                className="size-5 shrink-0 text-primary sm:size-6"
+                strokeWidth={1.75}
+                aria-hidden
+              />
+              <AuroraText colors={AURORA_COLORS} speed={1}>
+                {t("bookCall")}
+              </AuroraText>
+            </a>
             <a
               href={`mailto:${siteEmail}`}
               className="flex w-fit items-center gap-3 text-lg font-normal transition-colors hover:text-foreground sm:text-xl"

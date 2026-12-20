@@ -14,6 +14,7 @@
       "projects": "Proyectos"
     },
     "getInTouch": "Contáctanos",
+    "bookCall": "Reservar una llamada",
     "openMenu": "Abrir menú",
     "menu": "Menú",
     "home": "Devalon — inicio",
@@ -31,6 +32,7 @@
       "projects": "Proyectos"
     },
     "getInTouch": "Contáctanos",
+    "bookCall": "Reservar una llamada",
     "rights": "© {year} Devalon. Todos los derechos reservados.",
     "builtBy": "Creado por",
     "comingSoon": "próximamente"
@@ -39,7 +41,7 @@
     "titlePrefix": "Convertimos ideas en",
     "titleHighlight": "Software escalable.",
     "subtitle": "Creamos, escalamos y mantenemos soluciones de software de IA para startups y empresas.",
-    "startProject": "Inicia un proyecto",
+    "bookCall": "Book a call",
     "seeWork": "Ver nuestro trabajo"
   },
   "Stats": {
@@ -219,11 +221,16 @@
     "ideaTitleHighlight": "proyecto",
     "ideaBody": "Aquí viven tus ideas aún no reveladas, buenas o locas. Cuéntanos qué quieres construir y seremos francos.",
     "trustedBy": "De confianza para clientes en todo el mundo",
-    "ratedAria": "Valorado con 5 de 5 por nuestros clientes"
+    "ratedAria": "Valorado con 5 de 5 por nuestros clientes",
+    "bookCall": "Reservar una llamada"
   },
-  "ContactModal": {
-    "title": "Cuéntanos tu idea",
-    "description": "Buena, mala o delirante — te diremos honestamente lo que hace falta para hacerla real."
+  "Booking": {
+    "title": "Reserve una llamada introductoria gratuita",
+    "description": "30 minutos en Google Meet. Cuéntanos qué quieres construir: te diremos con honestidad lo que implica, el alcance probable y los próximos pasos. Sin presión ni spam.",
+    "openDirect": "Abrir la página de reserva directamente",
+    "preferWrite": "¿Prefieres escribir primero? Cuéntanos tu idea",
+    "loading": "Cargando el calendario de reservas…",
+    "close": "Cerrar"
   },
   "ContactForm": {
     "fullName": "Nombre completo",
@@ -251,7 +258,8 @@
           "Diseño y desarrollo: de los primeros bocetos a un producto funcional",
           "Después del lanzamiento: alojamiento, monitorización y mejoras"
         ],
-        "cta": "Reserve una llamada introductoria gratuita"
+        "cta": "Reserve una llamada introductoria gratuita",
+        "ctaHref": "#book"
       },
       {
         "question": "¿Por qué elegir Devalon en lugar de contratar un equipo propio o recurrir a freelancers?",
@@ -429,7 +437,11 @@
             "label": "reliable automated\ndelivery"
           }
         ],
-        "shotLabels": ["Mobile app", "Landing page", "Admin dashboard"]
+        "shotLabels": [
+          "Mobile app",
+          "Landing page",
+          "Admin dashboard"
+        ]
       },
       "wynne": {
         "body": "Wynne Home Manager is a premium membership-based home management platform designed for discerning homeowners to protect, preserve, and enhance the long-term value of their properties through personalized maintenance plans, dedicated advisor guidance, and proactive property care, delivering complete peace of mind, preventing costly repairs, and transforming homeownership from reactive upkeep into strategic asset management while driving exceptional client satisfaction, loyalty, and recurring revenue growth.",
@@ -497,7 +509,11 @@
             "label": "inquiry-to-viewing\nconversion speed"
           }
         ],
-        "shotLabels": ["Listings platform", "Property page", "Filtered search"]
+        "shotLabels": [
+          "Listings platform",
+          "Property page",
+          "Filtered search"
+        ]
       },
       "dialoginvest": {
         "body": "Dialog Invest is Romania's exclusive gateway for international investors seeking secure, high-yield entry into the European Union market through verified off-market commercial real estate and turnkey profitable businesses, delivering immediate passive income, strategic capital growth and fully managed ownership without the risks of public listings, empowering clients to build stable euro-denominated portfolios with trusted local expertise, transparent transactions and long-term partnership at every step.",
@@ -602,7 +618,11 @@
             "label": "page load\ntime"
           }
         ],
-        "shotLabels": ["Corporate site", "Services & quotes", "Fleet gallery"]
+        "shotLabels": [
+          "Corporate site",
+          "Services & quotes",
+          "Fleet gallery"
+        ]
       },
       "palazzo": {
         "body": "Palazzo Aesthetics is a boutique wellness clinic in Chisinau specializing in phyto-aesthetics and phytotherapy, blending over 65 years of botanical expertise with modern science to deliver natural, visible results for skin, body and wellbeing. To transform its strong local reputation into predictable growth, Palazzo partnered with us to launch a premium, multilingual digital platform that attracts high-intent clients, builds instant trust and converts interest into booked appointments around the clock.",
@@ -634,7 +654,11 @@
             "label": "monthly booked\nappointments"
           }
         ],
-        "shotLabels": ["Clinic site", "Product catalog", "Product detail"]
+        "shotLabels": [
+          "Clinic site",
+          "Product catalog",
+          "Product detail"
+        ]
       },
       "ventprime": {
         "body": "VentPrime is a Moldovan provider of indoor climate systems, installing passive natural ventilation valves — zero electricity in operation — and heat-recovery systems. Devalon was engaged to design, deliver and operate its complete digital platform: a trilingual website engineered for speed, an owned SEO architecture, and a server-side measurement framework that links every advertising interaction to a verified lead.",
@@ -666,7 +690,11 @@
             "label": "accountable partner,\nend to end"
           }
         ],
-        "shotLabels": ["Homepage", "About us", "Technology"],
+        "shotLabels": [
+          "Homepage",
+          "About us",
+          "Technology"
+        ],
         "tagline": "Engineering the infrastructure that converts paid demand into measurable revenue."
       },
       "ventprime-ai-consultant": {

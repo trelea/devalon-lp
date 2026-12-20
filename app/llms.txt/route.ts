@@ -1,4 +1,5 @@
 import {
+  bookingUrl,
   founderJobTitle,
   founderName,
   siteCity,
@@ -29,6 +30,7 @@ Founded by ${founderName} (${founderJobTitle}). Based in ${siteCity}, ${siteCoun
 - Projects: ${siteUrl}/#work
 - FAQ: ${siteUrl}/#faq
 - Contact: ${siteUrl}/#contact
+- Book a free intro call: ${siteUrl}/book (direct: ${bookingUrl})
 - Machine-readable summary: ${siteUrl}/llms.txt
 - Sitemap: ${siteUrl}/sitemap.xml
 - Open Graph image: ${siteUrl}/opengraph-image
@@ -63,6 +65,7 @@ Landing pages/MVPs ship in days to weeks; larger systems take longer.
 Ask for a range and expect a reply, usually within a day.
 
 ## Contact
+- Book a call: ${bookingUrl}
 - Email: ${siteEmail}
 - Phone: +373 675 00 054
 - Location: ${siteCity}, ${siteCountry}

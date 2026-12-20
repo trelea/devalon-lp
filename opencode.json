@@ -15,6 +15,11 @@
       "type": "local",
       "command": ["npx", "aceternityui-mcp"],
       "enabled": true
+    },
+    "cal-com": {
+      "type": "remote",
+      "url": "https://mcp.cal.com/mcp",
+      "enabled": true
     }
   }
 }
