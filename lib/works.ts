@@ -27,11 +27,7 @@ export const works: Work[] = [
   {
     num: "10",
     slug: "ventprime",
-    shotLabels: [
-      "Enterprise acquisition platform",
-      "SEO decision hub — valves vs recuperator",
-      "Verified lead pipeline · CAPI + GA4",
-    ],
+    shotLabels: ["Homepage", "About us", "Technology"],
     client: "Indoor Climate Systems · Moldova",
     name: "VentPrime",
     href: "https://ventprime.md",
@@ -106,9 +102,9 @@ export const works: Work[] = [
     num: "11",
     slug: "ventprime-ai-consultant",
     shotLabels: [
-      "Enterprise RAG consultant — Messenger",
-      "Voice & photo intake",
-      "Qualified lead delivery — Telegram",
+      "Where customers reach you",
+      "AI consultant answers and books",
+      "Team receives a qualified lead",
     ],
     client: "AI Agent · Chișinău, Moldova",
     name: "HVAC RAG Consultant",

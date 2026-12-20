@@ -666,11 +666,7 @@
             "label": "accountable partner,\nend to end"
           }
         ],
-        "shotLabels": [
-          "Enterprise acquisition platform",
-          "SEO decision hub — valves vs recuperator",
-          "Verified lead pipeline · CAPI + GA4"
-        ],
+        "shotLabels": ["Homepage", "About us", "Technology"],
         "tagline": "Engineering the infrastructure that converts paid demand into measurable revenue."
       },
       "ventprime-ai-consultant": {
@@ -704,9 +700,9 @@
           }
         ],
         "shotLabels": [
-          "Enterprise RAG consultant — Messenger",
-          "Voice & photo intake",
-          "Qualified lead delivery — Telegram"
+          "Where customers reach you",
+          "AI consultant answers and books",
+          "Team receives a qualified lead"
         ],
         "tagline": "A retrieval-grounded consultant that answers from verified company knowledge — in Messenger chats and Page comments, around the clock."
       }

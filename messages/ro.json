@@ -674,11 +674,7 @@
             "label": "partener responsabil,\ncap-coadă"
           }
         ],
-        "shotLabels": [
-          "Platformă enterprise de achiziție",
-          "Centru de decizie SEO — valve vs recuperator",
-          "Pipeline de leaduri verificate · CAPI + GA4"
-        ],
+        "shotLabels": ["Pagina principală", "Despre noi", "Tehnologie"],
         "tagline": "Inginerim infrastructura care transformă cererea plătită în venituri măsurabile."
       },
       "ventprime-ai-consultant": {
@@ -712,9 +708,9 @@
           }
         ],
         "shotLabels": [
-          "Consultant RAG enterprise — Messenger",
-          "Prelucrare voce și fotografii",
-          "Livrare leaduri calificate — Telegram"
+          "Aici vă contactează clienții",
+          "Consultantul AI răspunde și programează",
+          "Echipa primește leadul calificat"
         ],
         "tagline": "Un consultant RAG care răspunde din cunoștințe verificate ale companiei — în conversații Messenger și comentarii la postări, non-stop."
       }
